@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Santa</title>
+<meta name="claude:search" content="Page de révélation de Secret Santa. Chacun choisit son nom dans la liste, ouvre un paquet cadeau dessiné et découvre s'il a été tiré au sort ; la personne tirée voit le suivi de son colis. Fond rouge, gros cadeau rose à ruban jaune. Autres noms : Père Noël secret, tirage de cadeaux.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b8142e,#45091a);--deep:light-dark(#8f0c22,#2f0511);--ink:#fff4ec;--paper:#ffc4c0;--shade:#f29a9b;--sun:#ffd447;--dark:#3d0612}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(36px,7vw,52px)/1.05 "Lilita One",Figtree,sans-serif;margin:0;text-wrap:balance}
+h2{font-size:32px}p{margin:8px 0 0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px);max-width:1080px;min-height:100vh;margin:auto;padding:32px max(16px,4vw);align-items:center}
+#gift{width:100%;max-height:78vh;display:block;overflow:visible}
+#lid{transition:transform .6s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:0 100%}
+.open #lid{transform:translate(-14px,-74px) rotate(-16deg)}
+#star{transition:transform .6s .1s,opacity .2s;transform:translateY(130px);opacity:0}
+.open.yes #star{transform:none;opacity:1}
+fieldset{border:0;padding:0;margin:24px 0 20px;display:flex;flex-wrap:wrap;gap:10px}
+legend{padding:0;margin-bottom:10px;font-weight:600}
+label{position:relative;cursor:pointer}
+label input{position:absolute;opacity:0;inset:0}
+label span{display:flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:8px;background:var(--deep);font-weight:600;overflow-wrap:anywhere}
+label:hover span{box-shadow:inset 0 0 0 2px var(--paper)}
+label input:checked+span{background:var(--ink);color:var(--dark)}
+label input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}
+button,.go{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:var(--sun);color:var(--dark);font:700 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+#res{margin-top:24px;padding:22px;border-radius:12px;background:var(--ink);color:var(--dark)}
+#code{display:block;margin:4px 0 16px;font:700 24px/1.3 Figtree,system-ui,sans-serif;overflow-wrap:anywhere;user-select:all}
+.row{display:flex;flex-wrap:wrap;gap:10px}#copy{background:var(--paper)}
+#demo{font-size:14px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:60px;gap:16px}#gift{height:270px}}
+</style>
+<main>
+<svg id="gift" viewBox="0 0 400 440" role="img" aria-label="Un paquet cadeau">
+ <ellipse cx="205" cy="416" rx="180" ry="16" fill="var(--deep)"/>
+ <path id="star" d="M200 62l22 45 50 7-36 35 9 50-45-24-45 24 9-50-36-35 50-7z" fill="var(--sun)"/>
+ <path d="M50 205h300v195a14 14 0 0 1-14 14H64a14 14 0 0 1-14-14z" fill="var(--paper)"/>
+ <path d="M282 205h68v195a14 14 0 0 1-14 14h-54z" fill="var(--shade)"/>
+ <path d="M172 205h56v209h-56z" fill="var(--sun)"/>
+ <path d="M50 205h300v20H50z" fill="var(--dark)" opacity=".16"/>
+ <g id="lid">
+  <path d="M200 142C160 60 84 62 92 108c6 32 66 38 108 34zM200 142c40-82 116-80 108-34-6 32-66 38-108 34z" fill="var(--sun)"/>
+  <path d="M190 134c-24-38-66-46-68-26-1 18 38 26 68 26zM210 134c24-38 66-46 68-26 1 18-38 26-68 26z" fill="#d99a14"/>
+  <rect x="34" y="142" width="332" height="66" rx="10" fill="var(--paper)"/>
+  <path d="M290 142h66a10 10 0 0 1 10 10v46a10 10 0 0 1-10 10h-66z" fill="var(--shade)"/>
+  <path d="M172 142h56v66h-56z" fill="#ffdf73"/>
+  <rect x="180" y="118" width="40" height="34" rx="10" fill="#ffdf73"/>
+ </g>
+ <g transform="rotate(-5 200 310)"><path d="M112 274h164l22 36-22 36H112a8 8 0 0 1-8-8v-56a8 8 0 0 1 8-8z" fill="var(--ink)"/><circle cx="277" cy="310" r="6" fill="var(--dark)"/>
+ <text id="tag" x="186" y="319" text-anchor="middle" font-family="Lilita One,Figtree,sans-serif" font-size="26" fill="var(--dark)">Pour…</text></g>
+</svg>
+<div>
+ <h1>Est-ce toi que j’ai tiré au sort ?</h1>
+ <form id="f"><fieldset id="names"><legend>Choisis ton nom, puis ouvre le cadeau.</legend></fieldset>
+ <button id="open" disabled>Ouvrir le cadeau</button></form>
+ <section id="res" tabindex="-1" aria-live="polite" hidden>
+  <h2 id="t"></h2><p id="m"></p>
+  <div id="win" hidden><p>Code de suivi</p><strong id="code"></strong>
+  <div class="row"><a class="go" id="link" target="_blank" rel="noopener">Suivre mon colis</a><button type="button" id="copy">Copier le code</button></div></div>
+ </section>
+ <p id="demo" hidden>Version d’essai : les noms et le suivi sont des exemples.</p>
+</div>
+</main>
+<script>{
+// ponytail: base64 = évite le spoil en lisant le code source, pas un vrai secret ; code perso par personne si besoin
+const D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJkZW1vIjogZmFsc2UsICJub21zIjogWyJQSUxPVSIsICJFTVMiLCAiTkVHUk8gU09VUyBMRVZJRVIiLCAiVEhPUiIsICJTU09MTyIsICJEWUxBTiIsICJTSEVFWlkiLCAiS0FOSSIsICJGQUJSSUNFIl0sICJlbHUiOiAiUElMT1UiLCAibGllbiI6ICJodHRwczovL3IudHgudW5qb3VydW5ob21tZS5jb20vdHIvY2wvZ0VoNG53XzM0SHh5T1JWaWN5VWdoQkFSNXpQbGU3MGthaG54U0ZEc1lhTTRjWHhYVjRRNmg1eExDbVVXU1ZGNDMyR19nVE5SeE9VNWZvWVNva3dDSWF2enhFTjVQOFY4YzNOQkNlRkFPelU1WHJLWVk0UEdvNm5tUXNaam8wT1VUYXRyMW1NXy15NlpIUjlWUkstUUdGOGwtM3l4NFd2TGJhSGpBR2trNGtncmkyVnJKdXB2TmhFYUVFV2d4Tk42blZ6R3BTS3ZOeksyTkhyQ1lGYkMyY3lMbUFTQzZPWGdBSG80LVMzY3NnRUszaWNfTjBTb3FOQjU1Yk5FUnlqTXliVzE4UU1Mb2dRLXdDLWRXZExrUjVwNmoxQ3pLWXA2U252UXJHVjBNclN3Yng5bWVVWFFxVTdNYy1VMExLMW9pYXVFSmJUX19nek9QbmZvckJ3TUlxSEt0VlBSQUtVWW1uYjlIQmFSTHRNIiwgImNvZGUiOiAiWFI3NjkxMTEyNDNUUyJ9"),c=>c.charCodeAt(0))));
+const $=i=>document.getElementById(i),g=$('gift');
+$('demo').hidden=!D.demo;
+D.noms.forEach((n,i)=>{const l=document.createElement('label'),r=document.createElement('input'),s=document.createElement('span');
+ r.type='radio';r.name='nom';r.id='n'+i;r.value=n;s.textContent=n;l.append(r,s);$('names').append(l)});
+$('names').addEventListener('change',e=>{g.classList.remove('open','yes');$('res').hidden=true;$('open').disabled=false;
+ const t=$('tag'),n=e.target.value;t.textContent=n;t.setAttribute('font-size',Math.min(30,250/n.length))});
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const n=new FormData(e.target).get('nom');if(!n)return;const ok=n===D.elu;
+ g.classList.add('open');g.classList.toggle('yes',ok);
+ $('t').textContent=ok?'Félicitations, PD !':'Dégage chien !';
+ $('m').textContent=ok?'Ton cadeau est en route. Voici de quoi le suivre.':'Ce n’est pas toi que j’ai tiré. Quelqu’un d’autre te prépare une surprise.';
+ $('win').hidden=!ok;if(ok){$('code').textContent=D.code;$('link').href=D.lien}
+ $('open').disabled=true;$('res').hidden=false;$('res').focus({preventScroll:true});$('res').scrollIntoView({block:'nearest'})});
+$('copy').addEventListener('click',async e=>{const b=e.target;try{await navigator.clipboard.writeText(D.code);b.textContent='Copié'}catch{b.textContent='Sélectionne le code pour le copier'}setTimeout(()=>b.textContent='Copier le code',2000)});
+}</script></body></html>
